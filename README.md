@@ -1,49 +1,36 @@
-# TextMind AI — Interactive NLP Workbench
+# TextMind AI — Language Intelligence Studio
+**Live site:** https://rayaansyed.github.io/NLP-Project-/
 
-TextMind AI is a browser-based Natural Language Processing project that turns a paragraph into an interactive language-analysis workspace. It is designed as a practical learning and portfolio project with a responsive interface and six hands-on tools.
-
-## Live demo
-After enabling GitHub Pages, the app will be available at:
-https://rayaansyed.github.io/NLP-Project-/
+A responsive red, warm-brown and gold interactive NLP learning workbench.
 
 ## Features
-- **Sentiment analysis:** dictionary-based positive/negative polarity estimate.
-- **Keyword extraction:** frequency-ranked terms after stop-word filtering.
-- **Extractive summarization:** selects representative sentences from the source text.
-- **Named entity hints:** pattern-based detection for emails, URLs, dates, money and selected organization/person-like names.
-- **Readability:** word, character, sentence and estimated Flesch readability statistics.
-- **Text similarity:** cosine similarity over term-frequency vectors.
+- Sentiment polarity estimation (small dictionary-based lexicon)
+- Frequency-ranked keyword extraction
+- Extractive sentence summarization
+- Pattern-based entity hints (emails, URLs, dates, money and selected names/organizations)
+- Readability metrics and estimated Flesch score
+- Cosine similarity over term-frequency vectors
+- Repeated bigram and trigram phrase finder
+- Sample texts, live word/character counts, clipboard paste, report copy and TXT export
+- Recent text excerpts saved locally in browser storage
+- Dedicated Workspace, NLP Guide and About pages; responsive UI and custom SVG logo
 
-## Tech stack
-HTML5 · CSS3 · Vanilla JavaScript · Statistical NLP techniques
+## Project structure
+```
+index.html
+guide.html
+about.html
+assets/styles.css
+assets/app.js
+assets/logo.svg
+.github/workflows/deploy.yml
+```
 
 ## Run locally
-No build step or package installation is required.
+`python -m http.server 8000` then open http://localhost:8000.
 
-1. Clone this repository.
-2. Open `index.html` in a modern browser.
-
-Or run a local server from the project directory:
-```bash
-python -m http.server 8000
-```
-Then visit http://localhost:8000.
-
-## Deploy with GitHub Pages
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **GitHub Actions** as the source.
-3. The workflow in `.github/workflows/deploy.yml` deploys the site when changes are pushed to `main`.
-4. After the workflow succeeds, open https://rayaansyed.github.io/NLP-Project-/.
-
-## Methodology and limitations
-This project intentionally uses transparent, lightweight algorithms that run locally in the browser. Sentiment is based on a small word lexicon; summaries are extractive; entity recognition uses regular expressions; and similarity compares term-frequency vectors. These are useful demonstrations of NLP concepts, not substitutes for trained transformer models or production NLP pipelines. The readability calculation is an English-language approximation.
+## Methods and limitations
+This is an educational browser-side demonstration, not a trained transformer application. Sentiment uses a small lexicon; summary is extractive; entity detection is pattern-based; readability uses an approximate syllable heuristic; similarity compares term-frequency vectors. These methods may miss context, sarcasm, negation and complex entities.
 
 ## Privacy
-Text is processed in the browser. The project does not send submitted text to a server or store it remotely.
-
-## Author
-Syed Mohammed Rayaan
-
-
-## Deployment status
-GitHub Pages is configured to be enabled by the deployment workflow. Every push to `main` triggers a fresh deployment.
+Analysis runs locally. Recent excerpts are stored in localStorage on the device; text is not uploaded to a server.

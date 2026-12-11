@@ -43,3 +43,7 @@ Text is processed in the browser. The project does not send submitted text to a 
 
 ## Author
 Syed Mohammed Rayaan
+
+
+## Deployment status
+GitHub Pages is configured to be enabled by the deployment workflow. Every push to `main` triggers a fresh deployment.

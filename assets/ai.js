@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s);
 const modes=[["analyze","Deep analysis"],["sentiment","Contextual sentiment"],["summarize","AI summary"],["entities","Entities & relations"],["intent","Intent & topic"],["improve","Improve writing"],["ask","Ask your text"]];
 let mode="analyze",busy=false;
-const saved=()=>localStorage.getItem("textmind-ai-endpoint")||"";
+const saved=()=>localStorage.getItem("textmind-ai-endpoint")||"https://textmind-ai-api.syedrayaan14.workers.dev";
 function toast(s){const e=$("#toast");if(!e)return;e.textContent=s;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2400)}
 function panel(){const root=$("#result");if(!root)return;$("#title").textContent="AI-powered language intelligence";$("#tag").textContent="MODEL API";root.className="ai-panel";root.innerHTML=`
 <div class="ai-intro"><span>✦ TEXTMIND INTELLIGENCE</span><h3>Go beyond the words.</h3><p>Use a language model to interpret context, tone, intent and meaning—not just word counts.</p></div>

@@ -53,3 +53,6 @@ Deep analysis, contextual sentiment, abstractive summary, entities and relations
 
 ### Security
 Never paste an OpenAI API key into the website, browser storage, GitHub files, or a public issue. Store it only as the Cloudflare Worker encrypted Secret. Do not commit local `.dev.vars` files.
+
+
+Latest AI mode source update: secure API proxy and browser integration are included in this repository.

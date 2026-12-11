@@ -1,0 +1,24 @@
+(()=>{
+const $=s=>document.querySelector(s);
+const modes=[["analyze","Deep analysis"],["sentiment","Contextual sentiment"],["summarize","AI summary"],["entities","Entities & relations"],["intent","Intent & topic"],["improve","Improve writing"],["ask","Ask your text"]];
+let mode="analyze",busy=false;
+const saved=()=>localStorage.getItem("textmind-ai-endpoint")||"";
+function toast(s){const e=$("#toast");if(!e)return;e.textContent=s;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2400)}
+function panel(){const root=$("#result");if(!root)return;$("#title").textContent="AI-powered language intelligence";$("#tag").textContent="MODEL API";root.className="ai-panel";root.innerHTML=`
+<div class="ai-intro"><span>✦ TEXTMIND INTELLIGENCE</span><h3>Go beyond the words.</h3><p>Use a language model to interpret context, tone, intent and meaning—not just word counts.</p></div>
+<div class="ai-connect"><label for="aiEndpoint">SECURE AI WORKER ENDPOINT</label><div class="ai-endpoint-row"><input id="aiEndpoint" type="url" placeholder="https://your-worker.your-subdomain.workers.dev" value="${escapeHtml(saved())}"><button id="saveEndpoint">Save</button></div><small>Your API key belongs in the Worker secret, never in this browser or GitHub repository.</small></div>
+<div class="ai-mode-label">CHOOSE AN AI TASK</div><div class="ai-modes">${modes.map(([id,label])=>`<button data-ai-mode="${id}" class="${mode===id?"selected":""}">${label}</button>`).join("")}</div>
+<div id="aiQuestionWrap" class="ai-question" style="display:${mode==="ask"?"block":"none"}"><label for="aiQuestion">YOUR QUESTION</label><input id="aiQuestion" placeholder="What is the author's main concern?"></div>
+<div class="ai-actions"><button class="ai-run" id="runAI">✦ Run AI analysis <span>→</span></button><span id="aiStatus">Ready when you are</span></div>
+<div id="aiOutput" class="ai-output"><div class="ai-empty"><b>✧</b><strong>Your AI insights will appear here</strong><span>Connect your Worker endpoint, choose a task and run an analysis.</span></div></div>
+<p class="ai-footnote">Powered by the OpenAI Responses API through your private Cloudflare Worker. Usage may incur API charges.</p>`;
+$("#saveEndpoint").onclick=()=>{const value=$("#aiEndpoint").value.trim().replace(/\/$/,"");if(!/^https:\/\//.test(value)){toast("Enter a valid HTTPS Worker URL");return}localStorage.setItem("textmind-ai-endpoint",value);toast("Worker endpoint saved on this device")};
+document.querySelectorAll("[data-ai-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.aiMode;document.querySelectorAll("[data-ai-mode]").forEach(x=>x.classList.toggle("selected",x===b));$("#aiQuestionWrap").style.display=mode==="ask"?"block":"none";$("#runAI").innerHTML="✦ "+(mode==="ask"?"Ask about this text":"Run AI analysis")+" <span>→</span>"});
+$("#runAI").onclick=run;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function run(){if(busy)return;const endpoint=saved(),text=$("#source")?.value.trim()||"",question=$("#aiQuestion")?.value.trim()||"";if(!endpoint){toast("Save your Cloudflare Worker endpoint first");$("#aiEndpoint")?.focus();return}if(!text){toast("Add text in the input panel first");return}if(mode==="ask"&&!question){toast("Enter a question about your text");return}busy=true;const btn=$("#runAI"),status=$("#aiStatus"),out=$("#aiOutput");btn.disabled=true;btn.textContent="Thinking…";status.textContent="Sending a secure request";out.innerHTML='<div class="ai-loading"><i></i><i></i><i></i><span>Reading context and preparing insights…</span></div>';try{const res=await fetch(endpoint+"/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode,text,question})});let data;try{data=await res.json()}catch{throw new Error("The Worker returned an unreadable response.")}if(!res.ok)throw new Error(data.error||"AI request failed ("+res.status+").");out.innerHTML='<div class="ai-answer"><div class="ai-answer-head"><span>✦ MODEL RESPONSE</span><button id="copyAI">Copy answer</button></div><div class="ai-answer-body">'+escapeHtml(data.output).replace(/\n/g,"<br>")+'</div></div>';$("#copyAI").onclick=async()=>{try{await navigator.clipboard.writeText(data.output);toast("AI answer copied")}catch{toast("Clipboard unavailable")}};status.textContent="Complete · "+(data.model||"AI model");}
+catch(e){out.innerHTML='<div class="ai-error"><b>Unable to complete the request</b><p>'+escapeHtml(e.message)+'</p><span>Check the Worker URL, its deployment, API secret and model access.</span></div>';status.textContent="Request failed"}
+finally{busy=false;btn.disabled=false;btn.innerHTML="✦ "+(mode==="ask"?"Ask about this text":"Run AI analysis")+" <span>→</span>"}}
+document.addEventListener("click",e=>{const b=e.target.closest('[data-tab="ai"]');if(b)setTimeout(panel,0)});
+})();
